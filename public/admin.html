@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Poções e Soluções</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+      background: #1a1a2e;
+      color: #e0d7c8;
+    }
+
+    header {
+      background: #0d0d1a;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #4a3060;
+    }
+    header h1 { font-size: 1.6rem; color: #c9a96e; }
+    header a  { color: #9b8ea0; text-decoration: none; }
+    header a:hover { color: #c9a96e; }
+
+    main { max-width: 900px; margin: 2rem auto; padding: 0 2rem; }
+
+    h2 { color: #c9a96e; margin-bottom: 1rem; font-size: 1.4rem; }
+
+    /* Formulário */
+    form {
+      background: #16213e;
+      border: 1px solid #4a3060;
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    form label { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; color: #9b8ea0; }
+    form input, form textarea {
+      background: #1a1a2e;
+      border: 1px solid #4a3060;
+      border-radius: 4px;
+      color: #e0d7c8;
+      padding: .5rem .75rem;
+      font-family: inherit;
+      font-size: .95rem;
+    }
+    form textarea { resize: vertical; min-height: 80px; }
+    form .full { grid-column: 1 / -1; }
+
+    .btn {
+      background: #4a3060;
+      color: #e0d7c8;
+      border: none;
+      padding: .7rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: background .2s;
+    }
+    .btn:hover { background: #6a4080; }
+    .btn-danger { background: #6b1a1a; }
+    .btn-danger:hover { background: #9b2a2a; }
+
+    #msg {
+      padding: .75rem 1rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    #msg.ok    { background: #1a3a1a; color: #7dcb7d; border: 1px solid #3a6a3a; }
+    #msg.erro  { background: #3a1a1a; color: #cb7d7d; border: 1px solid #6a3a3a; }
+
+    /* Tabela */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid #2a2a4e; font-size: .9rem; }
+    th { color: #c9a96e; background: #0d0d1a; }
+    td img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+    tr:hover td { background: #16213e; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔮 Painel de Administração</h1>
+  <a href="/">← Voltar à loja</a>
+</header>
+
+<main>
+  <h2>Cadastrar Poção</h2>
+  <div id="msg"></div>
+
+  <form id="form-pocao" enctype="multipart/form-data">
+    <label class="full">
+      Nome
+      <input type="text" name="nome" required placeholder="Nome da poção" />
+    </label>
+    <label class="full">
+      Descrição
+      <textarea name="descricao" placeholder="Descrição dos efeitos..."></textarea>
+    </label>
+    <label>
+      URL da Imagem
+      <input type="text" name="imagem" placeholder="https://... (opcional)" />
+    </label>
+    <label>
+      — ou — Fazer upload
+      <input type="file" name="imagem_file" accept="image/*" />
+    </label>
+    <label>
+      Preço (moedas)
+      <input type="number" name="preco" required min="0" step="0.01" placeholder="0" />
+    </label>
+    <div class="full">
+      <button type="submit" class="btn">Adicionar Poção</button>
+    </div>
+  </form>
+
+  <h2>Poções Cadastradas</h2>
+  <table>
+    <thead>
+      <tr><th>Imagem</th><th>Nome</th><th>Preço</th><th>Descrição</th><th></th></tr>
+    </thead>
+    <tbody id="tabela-corpo"></tbody>
+  </table>
+</main>
+
+<script>
+  const msg = document.getElementById("msg");
+
+  function mostrarMsg(texto, tipo) {
+    msg.textContent = texto;
+    msg.className = tipo;
+    msg.style.display = "block";
+    setTimeout(() => msg.style.display = "none", 3000);
+  }
+
+  async function carregarPocoes() {
+    const resp = await fetch("/pocoes");
+    const pocoes = await resp.json();
+    const corpo = document.getElementById("tabela-corpo");
+    corpo.innerHTML = pocoes.map(p => `
+      <tr id="linha-${p.id}">
+        <td><img src="${p.imagem}" alt="${p.nome}" onerror="this.src='https://placehold.co/50x50/16213e/c9a96e?text=🧪'" /></td>
+        <td>${p.nome}</td>
+        <td>${p.preco} moedas</td>
+        <td>${p.descricao ?? ""}</td>
+        <td><button class="btn btn-danger" onclick="remover(${p.id})">Remover</button></td>
+      </tr>
+    `).join("");
+  }
+
+  async function remover(id) {
+    if (!confirm("Remover esta poção?")) return;
+    const resp = await fetch(`/pocoes/${id}`, { method: "DELETE" });
+    if (resp.ok) {
+      document.getElementById(`linha-${id}`)?.remove();
+      mostrarMsg("Poção removida.", "ok");
+    } else {
+      mostrarMsg("Erro ao remover.", "erro");
+    }
+  }
+
+  document.getElementById("form-pocao").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const resp = await fetch("/pocoes", {
+      method: "POST",
+      body: new FormData(e.target),
+    });
+
+    if (resp.ok) {
+      e.target.reset();
+      mostrarMsg("Poção cadastrada com sucesso!", "ok");
+      carregarPocoes();
+    } else {
+      mostrarMsg("Erro ao cadastrar poção.", "erro");
+    }
+  });
+
+  carregarPocoes();
+</script>
+
+</body>
+</html>

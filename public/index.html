@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poções e Soluções</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+      background: #1a1a2e;
+      color: #e0d7c8;
+    }
+
+    header {
+      background: #0d0d1a;
+      padding: 2rem;
+      text-align: center;
+      border-bottom: 2px solid #4a3060;
+    }
+
+    header h1 { font-size: 2.5rem; color: #c9a96e; letter-spacing: 3px; }
+    header p  { margin-top: .5rem; color: #9b8ea0; font-size: 1.1rem; }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      background: #16213e;
+      padding: 1rem;
+    }
+    nav a { color: #c9a96e; text-decoration: none; font-size: 1rem; letter-spacing: 1px; }
+    nav a:hover { color: #fff; }
+
+    section { padding: 3rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+    h2 { font-size: 1.8rem; color: #c9a96e; margin-bottom: 1.5rem; border-bottom: 1px solid #4a3060; padding-bottom: .5rem; }
+
+    /* Descrição */
+    #descricao p { line-height: 1.8; color: #c5bbb0; font-size: 1.05rem; }
+
+    /* Histórico */
+    #historico .fotos {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    #historico .fotos img {
+      width: 220px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #4a3060;
+      filter: sepia(40%);
+    }
+    #historico p { line-height: 1.8; color: #c5bbb0; }
+
+    /* Produtos */
+    #produtos .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #16213e;
+      border: 1px solid #4a3060;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+
+    .card img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      background: #0d0d1a;
+      padding: .5rem;
+    }
+
+    .card-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; gap: .5rem; }
+    .card-body h3 { color: #c9a96e; font-size: 1.1rem; }
+    .card-body p  { color: #9b8ea0; font-size: .9rem; flex: 1; }
+    .card-body .preco { color: #e0d7c8; font-weight: bold; font-size: 1rem; }
+
+    .btn-comprar {
+      background: #4a3060;
+      color: #e0d7c8;
+      border: none;
+      padding: .6rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: .95rem;
+      transition: background .2s;
+    }
+    .btn-comprar:hover { background: #6a4080; }
+
+    footer {
+      background: #0d0d1a;
+      border-top: 2px solid #4a3060;
+      padding: 2rem;
+      text-align: center;
+      color: #9b8ea0;
+      font-size: .9rem;
+      line-height: 1.8;
+    }
+    footer strong { color: #c9a96e; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🧪 Poções e Soluções</h1>
+  <p>O bazar mágico mais charmoso do Beco da Última Saída</p>
+</header>
+
+<nav>
+  <a href="#descricao">A Loja</a>
+  <a href="#historico">Histórico</a>
+  <a href="#produtos">Poções</a>
+  <a href="admin.html">Admin</a>
+</nav>
+
+<section id="descricao">
+  <h2>Sobre a Loja</h2>
+  <p>
+    Bem-vindo a <strong>Poções e Soluções</strong>, a loja de confiança da renomada alquimista
+    <em>Annabelle Merigold</em>, localizada no coração do <em>Beco da Última Saída</em>.
+    Aqui você encontra poções raras, elixires misteriosos e caldeirões de todas as forças,
+    preparados com os mais finos ingredientes das cinco dimensões conhecidas.
+    Entregamos em todo o plano mortal — o iFood não quis nos cadastrar, mas nós
+    temos nossos próprios corvos-mensageiros.
+  </p>
+</section>
+
+<section id="historico">
+  <h2>Histórico da Loja</h2>
+  <p>
+    Fundada em 1867 pela matriarca <strong>Elara Merigold</strong>, a loja passou por gerações de
+    alquimistas talentosas. Sobreviveu a duas guerras mágicas, à Grande Proibição de 1923 e,
+    mais recentemente, à pandemia de COVID-19. Cada poção carrega séculos de tradição e
+    segredos transmitidos apenas entre as Merigold.
+  </p>
+  <div class="fotos">
+    <img src="img/alquimia_fm_as32.jpg" alt="Alquimia antiga" />
+    <img src="img/livros.webp" alt="Ingredientes de alquimia" />
+    <img src="img/ingredientes.webp" alt="Poções e frascos" />
+  </div>
+</section>
+
+<section id="produtos">
+  <h2>Nossas Poções</h2>
+  <div class="grid" id="lista-pocoes">
+    <p>Carregando poções...</p>
+  </div>
+</section>
+
+<footer>
+  <strong>Poções e Soluções</strong><br/>
+  Beco da Última Saída, nº 13 — Reino Encantado<br/>
+  📬 merigold@pocoes.mgc &nbsp;|&nbsp; 🦅 Corvo-mensageiro disponível 24h<br/>
+  © 1867–2024 Annabelle Merigold. Todos os direitos mágicos reservados.
+</footer>
+
+<script>
+  async function carregarPocoes() {
+    const grid = document.getElementById("lista-pocoes");
+    try {
+      const resp = await fetch("/pocoes");
+      const pocoes = await resp.json();
+      grid.innerHTML = pocoes.map(p => `
+        <div class="card">
+          <img src="${p.imagem}" alt="${p.nome}" onerror="this.src='https://placehold.co/240x180/16213e/c9a96e?text=🧪'" />
+          <div class="card-body">
+            <h3>${p.nome}</h3>
+            <p>${p.descricao}</p>
+            <span class="preco">${p.preco} moedas</span>
+            <button class="btn-comprar">Comprar</button>
+          </div>
+        </div>
+      `).join("");
+    } catch {
+      grid.innerHTML = "<p>Erro ao carregar poções.</p>";
+    }
+  }
+
+  carregarPocoes();
+</script>
+
+</body>
+</html>
